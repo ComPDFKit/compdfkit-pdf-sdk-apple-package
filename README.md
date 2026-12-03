@@ -133,10 +133,8 @@ It provides a straightforward package-based distribution path for teams that wan
 
 ## Requirements
 
-[ComPDF SDK for Swift](https://www.compdf.com/guides/pdf-sdk/ios/overview?utm_source=github&utm_medium=compdfkit-pdf-sdk-apple-package&utm_campaign=compdfkit_pdf_sdk_apple_package_repo&ref_platform_id=github_compdfkit) requires the latest stable version of Xcode available at the time the release was made. This is a hard requirement, as each version of Xcode is bundled with a specific version of the iOS Base SDK, which often defines how UIKit and various other frameworks behave.
-
-* The iOS 10.0 or higher.
-* The [Xcode](https://developer.apple.com/xcode/) 13.0 or newer for Objective-C or Swift.
+- iOS 15.0 or later as the app target’s deployment target.
+- [Xcode](https://developer.apple.com/xcode/) 13.0 or later (Swift tools version 5.5 or later).
 
 ## Apply the License Key
 
@@ -174,32 +172,29 @@ The following sections explain how to run integration with Swift Package into yo
 
 ## Integrate ComPDFKit Apple Package into SPM
 
-1. Open your application in Xcode and select your project’s **Package Dependencies** tab.
+1. Open your app project in Xcode and choose **File** > **Add Package Dependencies…** (**File** > **Add Packages…** in Xcode 13).
+2. Enter the official repository URL in the search field:
 
-   <img src="image/4.png" style="zoom:50%;" />
-
-2. Copy the [ComPDFKit Apple package](https://github.com/ComPDFKit/compdfkit-pdf-sdk-apple-package) repository URL into the search field:
-
-   ```shell
+   ```text
    https://github.com/ComPDFKit/compdfkit-pdf-sdk-apple-package
    ```
 
-   <img src="image/5.png" style="zoom:50%;" />
+3. Under **Dependency Rule**, choose a published version that contains the product you need, then click **Add Package**.
+4. In the product selection dialog, add one of these products to your app target:
+   - **`ComPDFKit`** for the core PDF SDK only. Use `import ComPDFKit` in Swift files that call Core APIs.
+   - **`ComPDFKit_Tools`** for Tools and the core PDF SDK. This product already includes `ComPDFKit`; do not add the Core product separately to the same app target. Use `import ComPDFKit_Tools` for Tools APIs and `import ComPDFKit` in files that also call Core APIs.
 
-3. In the **Dependency Rule** fields, select **Branch** > **master**, and then click **Add Package**.
+### Verify the development branch
 
-<img src="image/6.png" style="zoom:50%;" />
+To verify the local `spm/3.2.1-dual-binary` branch before release, use **Add Local…** in Xcode’s package dialog and select the repository checkout with that branch active. Choose the product for your app target as described above. This checks the branch contents and does not require a published `3.2.1` tag.
 
-4. After the package download completes, select **Add Package**.
+### Migrate from another installation method
 
-
-5. ComPDFKit should now be listed under Swift Package Dependencies in the Xcode Project navigator.
-
-
+Before adding the Swift package, remove any previous ComPDFKit or ComPDFKit_Tools installations from the same app target, including CocoaPods dependencies and manually linked or embedded XCFrameworks. If switching an existing SwiftPM integration from `ComPDFKit` to `ComPDFKit_Tools`, replace the Core product rather than keeping both. This avoids linking or embedding the same framework twice.
 
 ## Display a PDF Document
 
-So far, we have added ***"ComPDFKit.xcframework"*** to the ***"PDFViewer"*** project, and finished the initialization of the ComPDFKit PDF SDK. Now, let’s start building a simple PDF viewer with just a few lines of code.
+After adding the package product and applying your license key, use `import ComPDFKit` in your Swift source to build a simple PDF viewer. The same Core APIs are available whether you selected `ComPDFKit` or `ComPDFKit_Tools`.
 
 1. Prepare a test PDF file, drag and drop it into the newly created **PDFView** project. By this way, you can load and preview the local PDF document using `NSBundle`. The following image shows an example of importing a PDF document named `Online5` into the project.
 
@@ -251,7 +246,7 @@ So far, we have added ***"ComPDFKit.xcframework"*** to the ***"PDFViewer"*** pro
 
 ## Add Required Permissions
 
-To protect user privacy, before accessing the sensitive privacy data, you need to find the "***Info***" configuration in your iOS 10.0 or higher iOS project and configure the relevant privacy terms as shown in the following picture.
+Before using SDK features that access the camera, microphone, or photo library, add the corresponding usage descriptions to your app target’s **Info** settings (`Info.plist`), as shown below.
 
 <img src="image/7.png" style="zoom:50%;" />
 
