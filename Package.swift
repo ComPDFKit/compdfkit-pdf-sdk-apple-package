@@ -8,9 +8,6 @@ let package = Package(
     products: [
         .library(
             name: "ComPDFKit",
-            targets: ["ComPDFKit"]),
-        .library(
-            name: "ComPDFKit_Tools",
             targets: ["ComPDFKit", "ComPDFKit_Tools"]),
     ],
     targets: [

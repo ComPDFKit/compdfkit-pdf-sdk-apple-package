@@ -179,22 +179,20 @@ The following sections explain how to run integration with Swift Package into yo
    https://github.com/ComPDFKit/compdfkit-pdf-sdk-apple-package
    ```
 
-3. Under **Dependency Rule**, choose a published version that contains the product you need, then click **Add Package**.
-4. In the product selection dialog, add one of these products to your app target:
-   - **`ComPDFKit`** for the core PDF SDK only. Use `import ComPDFKit` in Swift files that call Core APIs.
-   - **`ComPDFKit_Tools`** for Tools and the core PDF SDK. This product already includes `ComPDFKit`; do not add the Core product separately to the same app target. Use `import ComPDFKit_Tools` for Tools APIs and `import ComPDFKit` in files that also call Core APIs.
+3. Under **Dependency Rule**, select a release or GitHub revision that contains the single-product manifest, then click **Add Package**. For a published release, use **Exact Version** to pin the version.
+4. In the product selection dialog, add **`ComPDFKit`** once to your app target. It is the only public product and includes both the `ComPDFKit` and `ComPDFKit_Tools` binary modules. In each Swift file, use `import ComPDFKit` for Core APIs, `import ComPDFKit_Tools` for Tools APIs, or both if needed.
 
-### Verify the development branch
+**Remote validation:** In Xcode, select **Branch** and enter `spm/3.2.1-dual-binary`. Confirm that the resolved revision offers only `ComPDFKit` before building. A successful build or run against an older two-product revision does not validate the single-product integration.
 
-To verify the local `spm/3.2.1-dual-binary` branch before release, use **Add Local…** in Xcode’s package dialog and select the repository checkout with that branch active. Choose the product for your app target as described above. This checks the branch contents and does not require a published `3.2.1` tag.
+### Migrate an existing integration
 
-### Migrate from another installation method
+When updating to a revision with the single-product manifest, replace any explicit SwiftPM dependency on the old `ComPDFKit_Tools` product with `ComPDFKit` on the app target. If `ComPDFKit` is already selected, keep it and remove the old product entry. Existing `import ComPDFKit_Tools` statements can stay: the module still ships in `ComPDFKit`.
 
-Before adding the Swift package, remove any previous ComPDFKit or ComPDFKit_Tools installations from the same app target, including CocoaPods dependencies and manually linked or embedded XCFrameworks. If switching an existing SwiftPM integration from `ComPDFKit` to `ComPDFKit_Tools`, replace the Core product rather than keeping both. This avoids linking or embedding the same framework twice.
+If moving from CocoaPods or manually installed XCFrameworks, remove the old framework links and embed entries from the same app target before adding the Swift package to avoid duplicate linking or embedding.
 
 ## Display a PDF Document
 
-After adding the package product and applying your license key, use `import ComPDFKit` in your Swift source to build a simple PDF viewer. The same Core APIs are available whether you selected `ComPDFKit` or `ComPDFKit_Tools`.
+After adding the `ComPDFKit` product and applying your license key, use `import ComPDFKit` in your Swift source to build a simple PDF viewer.
 
 1. Prepare a test PDF file, drag and drop it into the newly created **PDFView** project. By this way, you can load and preview the local PDF document using `NSBundle`. The following image shows an example of importing a PDF document named `Online5` into the project.
 
