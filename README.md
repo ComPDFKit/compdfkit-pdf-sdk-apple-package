@@ -179,10 +179,10 @@ The following sections explain how to run integration with Swift Package into yo
    https://github.com/ComPDFKit/compdfkit-pdf-sdk-apple-package
    ```
 
-3. Under **Dependency Rule**, select a release or GitHub revision that contains the single-product manifest, then click **Add Package**. For a published release, use **Exact Version** to pin the version.
+3. Under **Dependency Rule**, select **Up to Next Major Version** starting from `3.3.0` (Xcode's default), or **Exact Version** `3.3.0` to pin this release, then click **Add Package**.
 4. In the product selection dialog, add **`ComPDFKit`** once to your app target. It is the only public product and includes both the `ComPDFKit` and `ComPDFKit_Tools` binary modules. In each Swift file, use `import ComPDFKit` for Core APIs, `import ComPDFKit_Tools` for Tools APIs, or both if needed.
 
-**Remote validation:** In Xcode, select **Branch** and enter `spm/3.2.1-dual-binary`. Confirm that the resolved revision offers only `ComPDFKit` before building. A successful build or run against an older two-product revision does not validate the single-product integration.
+New native iOS releases are no longer distributed through CocoaPods; use Swift Package Manager.
 
 ### Migrate an existing integration
 
